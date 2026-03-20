@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Solutions | PNP Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- Infographic-Style CSS --- */
+        .lang-control { display: flex; align-items: center; gap: 8px; margin-left: 15px; font-size: 0.85rem; }
+        .lang-btn { cursor: pointer; color: #475569; font-weight: 700; transition: 0.3s; border: none; background: none; padding: 0; }
+        .lang-btn.active { color: #b4941d; text-decoration: underline; }
+
+        .info-graphics-section { padding: 100px 0; background: #fdfdfd; }
+        .info-graphics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .info-card {
+            background: #fff; padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s ease;
+            text-align: center; border: 1px solid #f1f5f9; position: relative;
+        }
+        .info-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-color: #b4941d; }
+        
+        .info-icon-wrap {
+            width: 90px; height: 90px; background: #fdfaf0; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 30px; color: #b4941d; font-size: 2.5rem;
+            transition: 0.4s; border: 2px solid rgba(180, 148, 29, 0.1);
+        }
+        .info-card:hover .info-icon-wrap { background: #b4941d; color: #fff; transform: scale(1.1); }
+        
+        .info-card h3 { font-size: 1.6rem; color: #0f172a; margin-bottom: 15px; font-weight: 800; }
+        .info-card p { color: #64748b; font-size: 1rem; line-height: 1.8; margin-bottom: 25px; }
+
+        .info-btn-more {
+            display: inline-block; padding: 12px 25px; background: #0f172a;
+            color: white !important; text-decoration: none; border-radius: 50px;
+            font-size: 0.9rem; font-weight: 700; transition: 0.3s; cursor: pointer;
+        }
+        .info-card:hover .info-btn-more { background: #b4941d; }
+
+        .timeline-section { padding: 100px 0 120px; background: #f8fafc; }
+        .timeline-wrapper { position: relative; max-width: 800px; margin: 50px auto 0; padding-left: 40px; }
+        .timeline-wrapper::before {
+            content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%;
+            background: rgba(180, 148, 29, 0.2); border-radius: 10px;
+        }
+        .timeline-item { position: relative; margin-bottom: 50px; }
+        .timeline-icon {
+            position: absolute; left: -57px; top: 0; width: 38px; height: 38px;
+            background: #b4941d; color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 4px solid #f8fafc; font-size: 0.9rem;
+        }
+        .timeline-content { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+        .timeline-content h4 { color: #0f172a; font-size: 1.25rem; margin-bottom: 10px; }
+        .timeline-content p { color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+        .modal-content { background: #fff; margin: 10% auto; padding: 40px; border-radius: 20px; width: 90%; max-width: 600px; animation: modalSlide 0.4s; }
+        @keyframes modalSlide { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close { float: right; font-size: 1.5rem; cursor: pointer; color: #64748b; }
+        .modal-body { text-align: center; }
+        .modal-body i { font-size: 3rem; color: #b4941d; margin-bottom: 20px; display: block; }
+        .modal-text { text-align: left; margin-top: 30px; color: #475569; }
+        .modal-text p { margin-bottom: 15px; line-height: 1.7; }
+    </style>
+</head>
+<body class="sub-page">
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;"><i class="fa-solid fa-hotel"></i> PNP GROUP</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-home">หน้าแรก</a></li>
+                <li><a href="index.html#services" data-key="nav-biz">ธุรกิจในเครือ</a></li>
+                <li class="lang-control">
+                    <button class="lang-btn active" onclick="changeLang('th', this)">TH</button>
+                    <span style="opacity: 0.3;">|</span>
+                    <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section" style="height: 50vh; background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074') no-repeat center center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <i class="fa-solid fa-rocket" style="font-size: 3.5rem; color: #b4941d; margin-bottom: 20px; display: block;"></i>
+                <h1 style="font-weight: 800;">Marketing <span style="color:#b4941d;" data-key="hero-span">Strategy</span></h1>
+                <p style="font-size: 1.25rem; font-weight: 300;" data-key="hero-p">เจาะลึกกลยุทธ์การตลาดในยุคดิจิทัล เพื่อการเติบโตที่ยั่งยืน</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="info-graphics-section">
+        <div class="container">
+            <h2 class="section-title" style="font-weight: 800;" data-key="sec-title">แนวทางการตลาดแห่งอนาคต</h2>
+            <div class="info-graphics-grid">
+                <div class="info-card">
+                    <div class="info-icon-wrap"><i class="fa-solid fa-compass"></i></div>
+                    <h3 data-key="card1-h">Strategic Positioning</h3>
+                    <p data-key="card1-p">ค้นหา "จุดยืนที่แตกต่าง" เพื่อให้ธุรกิจของคุณไม่ได้เป็นแค่ตัวเลือก แต่เป็นหนึ่งเดียวในใจลูกค้า</p>
+                    <span class="info-btn-more" onclick="openModal('positionModal')" data-key="btn-read">อ่านกลยุทธ์ <i class="fa-solid fa-plus"></i></span>
+                </div>
+                <div class="info-card" style="border: 2px solid rgba(180, 148, 29, 0.4);">
+                    <div class="info-icon-wrap"><i class="fa-solid fa-gem"></i></div>
+                    <h3 data-key="card2-h">Digital Branding</h3>
+                    <p data-key="card2-p">สร้างตัวตนออนไลน์ให้ดูแพง น่าเชื่อถือ และสะท้อนคุณค่าที่แท้จริงของแบรนด์</p>
+                    <span class="info-btn-more" onclick="openModal('brandingModal')" data-key="btn-read">อ่านกลยุทธ์ <i class="fa-solid fa-plus"></i></span>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon-wrap"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3 data-key="card3-h">Content Strategy</h3>
+                    <p data-key="card3-p">ผลิตเนื้อหาที่มีคุณภาพและตรงกลุ่มเป้าหมาย เพื่อเปลี่ยนผู้ติดตามให้กลายเป็นลูกค้า</p>
+                    <span class="info-btn-more" onclick="openModal('contentModal')" data-key="btn-read">อ่านกลยุทธ์ <i class="fa-solid fa-plus"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="container">
+            <h2 class="section-title" style="font-weight: 800;" data-key="time-title">ทิศทางการตลาดปี 2026: Positioning & Platforms</h2>
+            <div class="timeline-wrapper">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div class="timeline-content">
+                        <h4 data-key="time1-h">Market Gap Analysis</h4>
+                        <p data-key="time1-p">วิเคราะห์คู่แข่งเพื่อหาช่องว่างทางการตลาดที่ยังไม่มีใครเข้าถึง</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                    <div class="timeline-content">
+                        <h4 data-key="time2-h">Platform Synchronization</h4>
+                        <p data-key="time2-p">วางแผนสื่อโฆษณาผ่าน TikTok, Line OA และ Facebook ให้ทำงานร่วมกันอย่างเป็นระบบ</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="timeline-content">
+                        <h4 data-key="time3-h">Performance Marketing</h4>
+                        <p data-key="time3-p">สร้างระบบการขายแบบวัดผลได้จริง เน้นความคุ้มค่าของงบประมาณโฆษณา</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="padding: 40px 0; background: #0f172a; text-align: center; color: #fff; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p data-key="footer-copy">&copy; 2026 PNP GROUP Marketing Solution. All Rights Reserved.</p>
+    </footer>
+
+    <div id="positionModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('positionModal')">&times;</span><div class="modal-body"><i class="fa-solid fa-compass"></i><h2 data-key="m1-h">Strategic Positioning</h2><div class="modal-text"><p data-key="m1-p">เน้นการหา Value Proposition ที่แตกต่างและกลุ่มเป้าหมายที่ชัดเจน</p></div></div></div></div>
+    <div id="brandingModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('brandingModal')">&times;</span><div class="modal-body"><i class="fa-solid fa-gem"></i><h2 data-key="m2-h">Digital Branding</h2><div class="modal-text"><p data-key="m2-p">สร้างภาพลักษณ์ที่พรีเมียมและความน่าเชื่อถือในโลกออนไลน์</p></div></div></div></div>
+    <div id="contentModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('contentModal')">&times;</span><div class="modal-body"><i class="fa-solid fa-pen-nib"></i><h2 data-key="m3-h">Content Strategy</h2><div class="modal-text"><p data-key="m3-p">กลยุทธ์วิดีโอสั้นและการสร้าง Funnel เพื่อเปลี่ยนยอดวิวเป็นยอดขาย</p></div></div></div></div>
+
+    <script>
+        const translations = {
+            'th': {
+                'nav-home': 'หน้าแรก', 'nav-biz': 'ธุรกิจในเครือ',
+                'hero-span': 'Strategy', 'hero-p': 'เจาะลึกกลยุทธ์การตลาดในยุคดิจิทัล เพื่อการเติบโตที่ยั่งยืน',
+                'sec-title': 'แนวทางการตลาดแห่งอนาคต', 'btn-read': 'อ่านกลยุทธ์',
+                'card1-h': 'Strategic Positioning', 'card1-p': 'ค้นหา "จุดยืนที่แตกต่าง" เพื่อให้ธุรกิจของคุณไม่ได้เป็นแค่ตัวเลือก แต่เป็นหนึ่งเดียวในใจลูกค้า',
+                'card2-h': 'Digital Branding', 'card2-p': 'สร้างตัวตนออนไลน์ให้ดูแพง น่าเชื่อถือ และสะท้อนคุณค่าที่แท้จริงของแบรนด์',
+                'card3-h': 'Content Strategy', 'card3-p': 'ผลิตเนื้อหาที่มีคุณภาพและตรงกลุ่มเป้าหมาย เพื่อเปลี่ยนผู้ติดตามให้กลายเป็นลูกค้า',
+                'time-title': 'ทิศทางการตลาดปี 2026: Positioning & Platforms',
+                'time1-h': 'Market Gap Analysis', 'time1-p': 'วิเคราะห์คู่แข่งเพื่อหาช่องว่างทางการตลาดที่ยังไม่มีใครเข้าถึง',
+                'time2-h': 'Platform Synchronization', 'time2-p': 'วางแผนสื่อโฆษณาผ่าน TikTok, Line OA และ Facebook ให้ทำงานร่วมกันอย่างเป็นระบบ',
+                'time3-h': 'Performance Marketing', 'time3-p': 'สร้างระบบการขายแบบวัดผลได้จริง เน้นความคุ้มค่าของงบประมาณโฆษณา',
+                'footer-copy': '© 2026 PNP GROUP Marketing Solution. All Rights Reserved.',
+                'm1-h': 'Strategic Positioning', 'm1-p': 'เน้นการหา Value Proposition ที่แตกต่างและกลุ่มเป้าหมายที่ชัดเจน',
+                'm2-h': 'Digital Branding', 'm2-p': 'สร้างภาพลักษณ์ที่พรีเมียมและความน่าเชื่อถือในโลกออนไลน์',
+                'm3-h': 'Content Strategy', 'm3-p': 'กลยุทธ์วิดีโอสั้นและการสร้าง Funnel เพื่อเปลี่ยนยอดวิวเป็นยอดขาย'
+            },
+            'en': {
+                'nav-home': 'Home', 'nav-biz': 'Businesses',
+                'hero-span': 'Strategy', 'hero-p': 'In-depth digital marketing strategies for sustainable growth.',
+                'sec-title': 'Future Marketing Trends', 'btn-read': 'Read Strategy',
+                'card1-h': 'Strategic Positioning', 'card1-p': 'Find your unique standing so your business becomes the only choice in customers\' minds.',
+                'card2-h': 'Digital Branding', 'card2-p': 'Create a premium and credible online presence that reflects your brand\'s true value.',
+                'card3-h': 'Content Strategy', 'card3-p': 'Produce high-quality content that targets the right audience and converts followers into customers.',
+                'time-title': '2026 Marketing Direction: Positioning & Platforms',
+                'time1-h': 'Market Gap Analysis', 'time1-p': 'Analyze competitors to find untapped market opportunities.',
+                'time2-h': 'Platform Synchronization', 'time2-p': 'Sync advertising across TikTok, Line OA, and Facebook into a unified system.',
+                'time3-h': 'Performance Marketing', 'time3-p': 'Build a measurable sales system focused on advertising budget efficiency.',
+                'footer-copy': '© 2026 PNP GROUP Marketing Solution. All Rights Reserved.',
+                'm1-h': 'Strategic Positioning', 'm1-p': 'Focus on finding a unique Value Proposition and a clear target audience.',
+                'm2-h': 'Digital Branding', 'm2-p': 'Build a premium image and establish trust in the digital world.',
+                'm3-h': 'Content Strategy', 'm3-p': 'Short-form video strategies and building funnels to convert views into sales.'
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = "block"; document.body.style.overflow = "hidden"; }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; document.body.style.overflow = "auto"; }
+        window.onclick = function(event) { if (event.target.classList.contains('modal')) { event.target.style.display = "none"; document.body.style.overflow = "auto"; } }
+    </script>
+</body>
+</html>

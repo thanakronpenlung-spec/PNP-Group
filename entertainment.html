@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ความบันเทิงและกิจกรรม | PNP Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* สไตล์เพิ่มเติมสำหรับ Entertainment Page */
+        .lang-control { display: flex; align-items: center; gap: 8px; margin-left: 15px; font-size: 0.85rem; }
+        .lang-btn { cursor: pointer; color: #475569; font-weight: 700; transition: 0.3s; border: none; background: none; padding: 0; }
+        .lang-btn.active { color: #e11d48; text-decoration: underline; } /* ใช้สีแดงเพื่อให้ดูมีความบันเทิง */
+
+        .ent-card {
+            background: #fff; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.4s;
+            border: 1px solid #eee; height: 100%; display: flex; flex-direction: column;
+        }
+        .ent-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        
+        .ent-img-box { height: 230px; overflow: hidden; position: relative; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; }
+        .ent-img-box i { font-size: 3rem; }
+        .ent-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .ent-card:hover img { scale: 1.1; }
+
+        .ent-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .ent-info h3 { font-size: 1.4rem; color: #1e293b; margin-bottom: 15px; font-weight: 800; }
+        
+        .ent-details { margin-bottom: 20px; color: #64748b; font-size: 0.95rem; }
+        .ent-details div { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .ent-details i { color: #e11d48; width: 20px; }
+
+        .btn-ent {
+            margin-top: auto; display: block; width: 100%; text-align: center; padding: 12px;
+            background: #1e293b; color: #fff !important; text-decoration: none;
+            border-radius: 10px; font-weight: 700; transition: 0.3s;
+        }
+        .btn-ent:hover { background: #e11d48; }
+    </style>
+</head>
+<body class="sub-page">
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;"><i class="fa-solid fa-clapperboard"></i> PNP GROUP</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-home">หน้าแรก</a></li>
+                <li><a href="index.html#services" data-key="nav-biz">ธุรกิจในเครือ</a></li>
+                <li class="lang-control">
+                    <button class="lang-btn active" onclick="changeLang('th', this)">TH</button>
+                    <span style="opacity: 0.3;">|</span>
+                    <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section" style="height: 45vh; background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070') no-repeat center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-weight: 800;" data-key="hero-h">World Class Entertainment</h1>
+                <p style="font-size: 1.2rem;" data-key="hero-p">เปิดประสบการณ์ความบันเทิงระดับโลกที่คุณเข้าถึงได้</p>
+            </div>
+        </div>
+    </header>
+
+    <section style="padding: 80px 0 120px; background: #fff;">
+        <div class="container">
+            <h2 class="section-title" data-key="sec-title">รายการความบันเทิงและกิจกรรม</h2>
+            
+            <div class="grid-6" style="margin-top: 50px;">
+                <div class="ent-card">
+                    <div class="ent-img-box">
+                        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=2070" alt="Concert">
+                    </div>
+                    <div class="ent-info">
+                        <h3 data-key="event1-h">Grand Concert & Live Music</h3>
+                        <div class="ent-details">
+                            <div><i class="fa-solid fa-location-dot"></i> <span data-key="event1-loc">Main Hall A</span></div>
+                            <div><i class="fa-solid fa-users"></i> <span data-key="event1-cap">รองรับ 500+ ท่าน</span></div>
+                            <div><i class="fa-solid fa-ticket"></i> <span data-key="event1-price">เริ่มต้น ฿1,200</span></div>
+                        </div>
+                        <a href="https://line.me" class="btn-ent" data-key="btn-info">สอบถามข้อมูลเพิ่มเติม</a>
+                    </div>
+                </div>
+
+                <div class="ent-card">
+                    <div class="ent-img-box">
+                        <img src="https://images.unsplash.com/photo-1514525253361-bee8a48700ef?q=80&w=2071" alt="Private Party">
+                    </div>
+                    <div class="ent-info">
+                        <h3 data-key="event2-h">Private Party & Exclusive Event</h3>
+                        <div class="ent-details">
+                            <div><i class="fa-solid fa-location-dot"></i> <span data-key="event2-loc">Sky Lounge</span></div>
+                            <div><i class="fa-solid fa-users"></i> <span data-key="event2-cap">รองรับ 50-100 ท่าน</span></div>
+                            <div><i class="fa-solid fa-star"></i> <span data-key="event2-price">แพ็คเกจระดับพรีเมียม</span></div>
+                        </div>
+                        <a href="https://line.me" class="btn-ent" data-key="btn-info">สอบถามข้อมูลเพิ่มเติม</a>
+                    </div>
+                </div>
+
+                <div class="ent-card">
+                    <div class="ent-img-box">
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=2070" alt="Exhibition">
+                    </div>
+                    <div class="ent-info">
+                        <h3 data-key="event3-h">Special Exhibition & Workshop</h3>
+                        <div class="ent-details">
+                            <div><i class="fa-solid fa-location-dot"></i> <span data-key="event3-loc">Art Gallery Zone</span></div>
+                            <div><i class="fa-solid fa-calendar-days"></i> <span data-key="event3-cap">ทุกเสาร์-อาทิตย์</span></div>
+                            <div><i class="fa-solid fa-tags"></i> <span data-key="event3-price">เข้าชมฟรี (บางรายการ)</span></div>
+                        </div>
+                        <a href="https://line.me" class="btn-ent" data-key="btn-info">สอบถามข้อมูลเพิ่มเติม</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="padding: 40px 0; text-align: center; background: #0f172a; color: white; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p>&copy; 2026 PNP GROUP Entertainment. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            'th': {
+                'nav-home': 'หน้าแรก', 'nav-biz': 'ธุรกิจในเครือ',
+                'hero-h': 'World Class Entertainment', 'hero-p': 'เปิดประสบการณ์ความบันเทิงระดับโลกที่คุณเข้าถึงได้',
+                'sec-title': 'รายการความบันเทิงและกิจกรรม', 'btn-info': 'สอบถามข้อมูลเพิ่มเติม',
+                'event1-h': 'Grand Concert & Live Music', 'event1-loc': 'หอประชุมใหญ่ A', 'event1-cap': 'รองรับ 500+ ท่าน', 'event1-price': 'เริ่มต้น ฿1,200',
+                'event2-h': 'Private Party & Exclusive Event', 'event2-loc': 'สกายเลานจ์', 'event2-cap': 'รองรับ 50-100 ท่าน', 'event2-price': 'แพ็คเกจระดับพรีเมียม',
+                'event3-h': 'Special Exhibition & Workshop', 'event3-loc': 'โซนอาร์ตแกลเลอรี', 'event3-cap': 'ทุกเสาร์-อาทิตย์', 'event3-price': 'เข้าชมฟรี (บางรายการ)'
+            },
+            'en': {
+                'nav-home': 'Home', 'nav-biz': 'Business',
+                'hero-h': 'World Class Entertainment', 'hero-p': 'Experience world-class entertainment you can reach.',
+                'sec-title': 'Entertainment & Activity List', 'btn-info': 'Inquiry Now',
+                'event1-h': 'Grand Concert & Live Music', 'event1-loc': 'Main Hall A', 'event1-cap': 'Capacity 500+', 'event1-price': 'Start from ฿1,200',
+                'event2-h': 'Private Party & Exclusive Event', 'event2-loc': 'Sky Lounge', 'event2-cap': 'Capacity 50-100', 'event2-price': 'Premium Packages',
+                'event3-h': 'Special Exhibition & Workshop', 'event3-loc': 'Art Gallery Zone', 'event3-cap': 'Every Sat-Sun', 'event3-price': 'Free Entry (Select Items)'
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

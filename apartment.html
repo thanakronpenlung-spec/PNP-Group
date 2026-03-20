@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Rental | PNP Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* สไตล์เพิ่มเติมสำหรับหน้า Apartment */
+        .lang-control { display: flex; align-items: center; gap: 8px; margin-left: 15px; font-size: 0.85rem; }
+        .lang-btn { cursor: pointer; color: #475569; font-weight: 700; transition: 0.3s; border: none; background: none; padding: 0; }
+        .lang-btn.active { color: #b4941d; text-decoration: underline; }
+
+        .apt-card {
+            background: #fff; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.4s;
+            border: 1px solid #eee; position: relative;
+        }
+        .apt-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        
+        .badge-status {
+            position: absolute; top: 15px; left: 15px;
+            padding: 5px 15px; border-radius: 50px; font-size: 0.8rem;
+            font-weight: 700; color: #fff; z-index: 10;
+        }
+        .status-available { background: #10b981; }
+
+        .apt-img-box { height: 250px; overflow: hidden; position: relative; }
+        .apt-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .apt-card:hover img { scale: 1.1; }
+
+        .apt-info { padding: 25px; }
+        .apt-info h3 { font-size: 1.4rem; color: #1e293b; margin-bottom: 10px; }
+        .price-tag { color: #b4941d; font-size: 1.25rem; font-weight: 800; margin-bottom: 15px; }
+        
+        .amenities { display: flex; gap: 15px; margin: 20px 0; color: #64748b; font-size: 0.9rem; border-top: 1px solid #f1f5f9; padding-top: 15px; }
+        .amenities i { color: #b4941d; }
+
+        .btn-apt {
+            display: block; width: 100%; text-align: center; padding: 12px;
+            background: #1e293b; color: #fff !important; text-decoration: none;
+            border-radius: 10px; font-weight: 700; transition: 0.3s;
+        }
+        .btn-apt:hover { background: #b4941d; }
+
+        .facility-item { text-align: center; padding: 30px; background: #f8fafc; border-radius: 15px; }
+        .facility-item i { font-size: 2.5rem; color: #b4941d; margin-bottom: 15px; }
+    </style>
+</head>
+<body class="sub-page">
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;"><i class="fa-solid fa-hotel"></i> PNP GROUP</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-home">หน้าแรก</a></li>
+                <li><a href="index.html#services" data-key="nav-biz">ธุรกิจในเครือ</a></li>
+                <li class="lang-control">
+                    <button class="lang-btn active" onclick="changeLang('th', this)">TH</button>
+                    <span style="opacity: 0.3;">|</span>
+                    <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section" style="height: 45vh; background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070') no-repeat center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-weight: 800;" data-key="hero-h">Premium Apartment</h1>
+                <p style="font-size: 1.2rem;" data-key="hero-p">สัมผัสประสบการณ์การพักอาศัยที่เหนือระดับ ตอบโจทย์ทุกไลฟ์สไตล์</p>
+            </div>
+        </div>
+    </header>
+
+    <section style="padding: 80px 0; background: #fff;">
+        <div class="container">
+            <h2 class="section-title" data-key="sec-room">ประเภทห้องพักที่เปิดให้บริการ</h2>
+            
+            <div class="grid-6" style="margin-top: 50px;">
+                <div class="apt-card">
+                    <div class="badge-status status-available" data-key="status-v">ว่าง</div>
+                    <div class="apt-img-box">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2070" alt="Studio Room">
+                    </div>
+                    <div class="apt-info">
+                        <h3 data-key="room1-h">Studio Modern</h3>
+                        <div class="price-tag" data-key="room1-pr">฿6,500 / เดือน</div>
+                        <p style="color: #64748b;" data-key="room1-d">ห้องสตูดิโอพร้อมเฟอร์นิเจอร์ครบครัน ตกแต่งสไตล์มินิมอล</p>
+                        <div class="amenities">
+                            <span><i class="fa-solid fa-wifi"></i> Free Wifi</span>
+                            <span><i class="fa-solid fa-snowflake"></i> Air Con</span>
+                        </div>
+                        <a href="https://line.me" class="btn-apt" data-key="btn-book">สอบถามรายละเอียด</a>
+                    </div>
+                </div>
+
+                <div class="apt-card">
+                    <div class="badge-status status-available" data-key="status-v">ว่าง</div>
+                    <div class="apt-img-box">
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=2070" alt="Suite Room">
+                    </div>
+                    <div class="apt-info">
+                        <h3 data-key="room2-h">One Bedroom Suite</h3>
+                        <div class="price-tag" data-key="room2-pr">฿8,500 / เดือน</div>
+                        <p style="color: #64748b;" data-key="room2-d">แยกห้องนั่งเล่นและห้องนอน พื้นที่กว้างขวาง เป็นส่วนตัว</p>
+                        <div class="amenities">
+                            <span><i class="fa-solid fa-bed"></i> King Size</span>
+                            <span><i class="fa-solid fa-tv"></i> Smart TV</span>
+                        </div>
+                        <a href="https://line.me" class="btn-apt" data-key="btn-book">สอบถามรายละเอียด</a>
+                    </div>
+                </div>
+
+                <div class="apt-card">
+                    <div class="badge-status status-available" data-key="status-v">ว่าง</div>
+                    <div class="apt-img-box">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=2080" alt="Deluxe Room">
+                    </div>
+                    <div class="apt-info">
+                        <h3 data-key="room3-h">Deluxe Corner</h3>
+                        <div class="price-tag" data-key="room3-pr">฿10,000 / เดือน</div>
+                        <p style="color: #64748b;" data-key="room3-d">ห้องมุมวิวเมือง สว่างโปร่งสบาย พร้อมระเบียงส่วนตัว</p>
+                        <div class="amenities">
+                            <span><i class="fa-solid fa-couch"></i> Balcony</span>
+                            <span><i class="fa-solid fa-bath"></i> Water Heater</span>
+                        </div>
+                        <a href="https://line.me" class="btn-apt" data-key="btn-book">สอบถามรายละเอียด</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 80px 0 120px; background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title" data-key="sec-fac">สิ่งอำนวยความสะดวกในโครงการ</h2>
+            <div class="grid-6" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="facility-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4 data-key="fac1">ระบบรักษาความปลอดภัย 24 ชม.</h4>
+                </div>
+                <div class="facility-item">
+                    <i class="fa-solid fa-square-p"></i>
+                    <h4 data-key="fac2">ที่จอดรถในร่ม</h4>
+                </div>
+                <div class="facility-item">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <h4 data-key="fac3">ฟิตเนสส่วนกลาง</h4>
+                </div>
+                <div class="facility-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h4 data-key="fac4">ตู้กดน้ำและเครื่องซักผ้าหยอดเหรียญ</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="padding: 40px 0; text-align: center; background: #0f172a; color: white; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p>&copy; 2026 PNP GROUP. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            'th': {
+                'nav-home': 'หน้าแรก', 'nav-biz': 'ธุรกิจในเครือ',
+                'hero-h': 'Premium Apartment', 'hero-p': 'สัมผัสประสบการณ์การพักอาศัยที่เหนือระดับ ตอบโจทย์ทุกไลฟ์สไตล์',
+                'sec-room': 'ประเภทห้องพักที่เปิดให้บริการ', 'status-v': 'ว่าง',
+                'room1-h': 'Studio Modern', 'room1-pr': '฿6,500 / เดือน', 'room1-d': 'ห้องสตูดิโอพร้อมเฟอร์นิเจอร์ครบครัน ตกแต่งสไตล์มินิมอล',
+                'room2-h': 'One Bedroom Suite', 'room2-pr': '฿8,500 / เดือน', 'room2-d': 'แยกห้องนั่งเล่นและห้องนอน พื้นที่กว้างขวาง เป็นส่วนตัว',
+                'room3-h': 'Deluxe Corner', 'room3-pr': '฿10,000 / เดือน', 'room3-d': 'ห้องมุมวิวเมือง สว่างโปร่งสบาย พร้อมระเบียงส่วนตัว',
+                'btn-book': 'สอบถามรายละเอียด', 'sec-fac': 'สิ่งอำนวยความสะดวกในโครงการ',
+                'fac1': 'ระบบรักษาความปลอดภัย 24 ชม.', 'fac2': 'ที่จอดรถในร่ม', 'fac3': 'ฟิตเนสส่วนกลาง', 'fac4': 'ตู้กดน้ำ/ซักผ้าหยอดเหรียญ'
+            },
+            'en': {
+                'nav-home': 'Home', 'nav-biz': 'Business',
+                'hero-h': 'Premium Apartment', 'hero-p': 'Experience superior living that suits every lifestyle.',
+                'sec-room': 'Available Room Types', 'status-v': 'Available',
+                'room1-h': 'Studio Modern', 'room1-pr': '฿6,500 / Month', 'room1-d': 'Fully furnished studio room with minimalist decor.',
+                'room2-h': 'One Bedroom Suite', 'room2-pr': '฿8,500 / Month', 'room2-d': 'Separate living room and bedroom for spacious privacy.',
+                'room3-h': 'Deluxe Corner', 'room3-pr': '฿10,000 / Month', 'room3-d': 'Corner room with city views and private balcony.',
+                'btn-book': 'Inquiry Now', 'sec-fac': 'Project Facilities',
+                'fac1': '24/7 Security System', 'fac2': 'Indoor Parking', 'fac3': 'Shared Fitness Center', 'fac4': 'Laundry & Water Service'
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

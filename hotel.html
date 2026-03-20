@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel & Resort Booking | PNP Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* สไตล์อัปเกรดสำหรับ Hotel Booking */
+        .lang-control { display: flex; align-items: center; gap: 8px; margin-left: 15px; font-size: 0.85rem; }
+        .lang-btn { cursor: pointer; color: #475569; font-weight: 700; transition: 0.3s; border: none; background: none; padding: 0; }
+        .lang-btn.active { color: #b4941d; text-decoration: underline; }
+
+        .hotel-card {
+            background: #fff; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.4s;
+            border: 1px solid #f1f5f9; height: 100%; display: flex; flex-direction: column;
+        }
+        .hotel-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        
+        .hotel-img-box { height: 250px; position: relative; overflow: hidden; }
+        .hotel-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .hotel-card:hover img { transform: scale(1.1); }
+        
+        .price-badge {
+            position: absolute; bottom: 15px; right: 15px;
+            background: #b4941d; color: #fff; padding: 5px 15px;
+            border-radius: 50px; font-weight: 700; font-size: 0.9rem;
+        }
+
+        .hotel-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .hotel-info h3 { font-size: 1.3rem; color: #0f172a; margin-bottom: 10px; font-weight: 800; }
+        
+        .hotel-features { display: flex; gap: 12px; margin-bottom: 20px; color: #64748b; font-size: 0.85rem; }
+        .hotel-features i { color: #b4941d; }
+
+        .btn-booking {
+            margin-top: auto;
+            display: block; width: 100%; text-align: center; padding: 12px;
+            background: #0f172a; color: #fff !important; text-decoration: none;
+            border-radius: 8px; font-weight: 700; transition: 0.3s;
+        }
+        .btn-booking:hover { background: #b4941d; }
+    </style>
+</head>
+<body class="sub-page">
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;"><i class="fa-solid fa-hotel"></i> PNP GROUP</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-home">หน้าแรก</a></li>
+                <li><a href="index.html#services" data-key="nav-biz">ธุรกิจในเครือ</a></li>
+                <li class="lang-control">
+                    <button class="lang-btn active" onclick="changeLang('th', this)">TH</button>
+                    <span style="opacity: 0.3;">|</span>
+                    <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section" style="height: 45vh; background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070') no-repeat center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-weight: 800;" data-key="hero-h">Hotel & Resort Booking</h1>
+                <p style="font-size: 1.2rem;" data-key="hero-p">สัมผัสประสบการณ์การพักผ่อนที่เหนือระดับในราคาที่คุ้มค่า</p>
+            </div>
+        </div>
+    </header>
+
+    <section style="padding: 80px 0 120px; background: #fff;">
+        <div class="container">
+            <h2 class="section-title" data-key="sec-room">เลือกประเภทห้องพัก</h2>
+            
+            <div class="grid-6" style="margin-top: 50px;">
+                <div class="hotel-card">
+                    <div class="hotel-img-box">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=2070" alt="Deluxe Room">
+                        <div class="price-badge" data-key="room1-pr">฿2,500 / คืน</div>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 data-key="room1-h">Deluxe Ocean View</h3>
+                        <div class="hotel-features">
+                            <span><i class="fa-solid fa-expand"></i> 35 m²</span>
+                            <span><i class="fa-solid fa-wifi"></i> WiFi</span>
+                            <span><i class="fa-solid fa-mug-hot"></i> Breakfast</span>
+                        </div>
+                        <a href="https://line.me" class="btn-booking" data-key="btn-book">สอบถามการจอง</a>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-img-box">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2070" alt="Suite Room">
+                        <div class="price-badge" data-key="room2-pr">฿4,500 / คืน</div>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 data-key="room2-h">Executive Suite</h3>
+                        <div class="hotel-features">
+                            <span><i class="fa-solid fa-expand"></i> 60 m²</span>
+                            <span><i class="fa-solid fa-bath"></i> Bathtub</span>
+                            <span><i class="fa-solid fa-wine-glass"></i> Mini Bar</span>
+                        </div>
+                        <a href="https://line.me" class="btn-booking" data-key="btn-book">สอบถามการจอง</a>
+                    </div>
+                </div>
+
+                <div class="hotel-card">
+                    <div class="hotel-img-box">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=2074" alt="Family Room">
+                        <div class="price-badge" data-key="room3-pr">฿6,000 / คืน</div>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 data-key="room3-h">Grand Family Villa</h3>
+                        <div class="hotel-features">
+                            <span><i class="fa-solid fa-expand"></i> 120 m²</span>
+                            <span><i class="fa-solid fa-users"></i> 4-6 Persons</span>
+                            <span><i class="fa-solid fa-swimming-pool"></i> Pool</span>
+                        </div>
+                        <a href="https://line.me" class="btn-booking" data-key="btn-book">สอบถามการจอง</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="background: #0f172a; padding: 40px 0; text-align: center; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.05);">
+        <p>&copy; 2026 PNP GROUP Hotel & Resort. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            'th': {
+                'nav-home': 'หน้าแรก', 'nav-biz': 'ธุรกิจในเครือ',
+                'hero-h': 'Hotel & Resort Booking', 'hero-p': 'สัมผัสประสบการณ์การพักผ่อนที่เหนือระดับในราคาที่คุ้มค่า',
+                'sec-room': 'เลือกประเภทห้องพัก', 'btn-book': 'สอบถามการจอง',
+                'room1-h': 'Deluxe Ocean View', 'room1-pr': '฿2,500 / คืน',
+                'room2-h': 'Executive Suite', 'room2-pr': '฿4,500 / คืน',
+                'room3-h': 'Grand Family Villa', 'room3-pr': '฿6,000 / คืน'
+            },
+            'en': {
+                'nav-home': 'Home', 'nav-biz': 'Business',
+                'hero-h': 'Hotel & Resort Booking', 'hero-p': 'Experience premium relaxation at the best value.',
+                'sec-room': 'Select Room Types', 'btn-book': 'Inquiry Now',
+                'room1-h': 'Deluxe Ocean View', 'room1-pr': '฿2,500 / Night',
+                'room2-h': 'Executive Suite', 'room2-pr': '฿4,500 / Night',
+                'room3-h': 'Grand Family Villa', 'room3-pr': '฿6,000 / Night'
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

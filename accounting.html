@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Service | PNP Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        .lang-control { display: flex; align-items: center; gap: 8px; margin-left: 15px; font-size: 0.85rem; }
+        .lang-btn { cursor: pointer; color: #475569; font-weight: 700; transition: 0.3s; border: none; background: none; padding: 0; }
+        .lang-btn.active { color: #b4941d; text-decoration: underline; }
+
+        /* Infographic Steps Style */
+        .process-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .step-item {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            position: relative;
+            border-bottom: 4px solid #b4941d;
+        }
+        .step-number {
+            width: 40px; height: 40px;
+            background: #b4941d; color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: -50px auto 15px;
+            font-weight: 800;
+            border: 4px solid #f1f5f9;
+        }
+        .step-item i { font-size: 2rem; color: #1a2a6c; margin-bottom: 15px; }
+        .step-item h4 { font-size: 1.1rem; margin-bottom: 10px; color: #1a2a6c; }
+        .step-item p { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
+    </style>
+</head>
+<body class="sub-page">
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none; color:inherit;">
+                    <i class="fa-solid fa-hotel"></i> PNP GROUP
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-1">หน้าแรก</a></li>
+                <li><a href="index.html#services" data-key="nav-3">ธุรกิจในเครือ</a></li>
+                <li class="lang-control">
+                    <button class="lang-btn active" onclick="changeLang('th', this)">TH</button>
+                    <span style="opacity: 0.3;">|</span>
+                    <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="sub-header" style="background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2022') no-repeat center/cover; padding: 100px 0; text-align: center; color: white;">
+        <div class="container">
+            <h1 style="font-size: 3rem; color: #b4941d; font-weight: 800;" data-key="acc-h1">ที่ปรึกษาการบัญชี</h1>
+            <p data-key="acc-sub">บริการตรวจสอบเอกสาร บัญชี และภาษี ผ่านระบบออนไลน์</p>
+        </div>
+    </div>
+
+    <section class="upload-section" style="padding: 80px 0; background: #f1f5f9;">
+        <div class="container">
+            
+            <div class="process-wrapper">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h4 data-key="step1-h">อัปโหลดไฟล์</h4>
+                    <p data-key="step1-p">ส่งรูปภาพหรือไฟล์เอกสารบัญชีผ่านระบบออนไลน์</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <i class="fa-solid fa-user-check"></i>
+                    <h4 data-key="step2-h">ตรวจสอบข้อมูล</h4>
+                    <p data-key="step2-p">เจ้าหน้าที่ผู้เชี่ยวชาญทำการตรวจสอบความถูกต้อง</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <h4 data-key="step3-h">สรุปค่าบริการ</h4>
+                    <p data-key="step3-p">แจ้งค่าใช้จ่ายพร้อมไฟล์สรุปผลการตรวจสอบ</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <h4 data-key="step4-h">ส่งงานคืน</h4>
+                    <p data-key="step4-p">รับเอกสารคืนทางอีเมลภายในระยะเวลาที่กำหนด</p>
+                </div>
+            </div>
+
+            <div class="container" style="max-width: 800px;">
+                <div class="contact-form-container" style="box-shadow: 0 20px 40px rgba(0,0,0,0.1); background: white; padding: 40px; border-radius: 20px;">
+                    <form id="accounting-form">
+                        <h2 style="margin-bottom: 25px; color: #0f172a; text-align: center;" data-key="form-h">แบบฟอร์มส่งไฟล์งาน</h2>
+                        
+                        <input type="text" name="from_name" data-placeholder="ph-name" placeholder="ชื่อบริษัท / ชื่อผู้ติดต่อ" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                        <input type="email" name="reply_to" data-placeholder="ph-email" placeholder="อีเมลสำหรับรับงานคืน" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                        
+                        <div class="file-upload-wrapper" style="border: 2px dashed #b4941d; padding: 25px; text-align: center; border-radius: 10px; cursor: pointer; transition: 0.3s; background: #fffaf0;" id="drop-area">
+                            <label for="file-upload" style="cursor: pointer; display: block;">
+                                <i class="fa-solid fa-file-circle-plus" style="font-size: 2.5rem; color: #b4941d; margin-bottom: 10px;"></i><br>
+                                <span data-key="upload-text">คลิกเพื่อแนบไฟล์รูปเอกสารบัญชี</span>
+                            </label>
+                            <input type="file" id="file-upload" accept="image/*" required style="display: none;">
+                            <p id="file-name-display" style="margin-top: 10px; color: #1a2a6c; font-weight: bold;"></p>
+                        </div>
+
+                        <input type="hidden" name="image_link" id="image_link">
+
+                        <textarea name="message" data-placeholder="ph-msg" placeholder="ระบุสิ่งที่ต้องการให้ตรวจสอบเพิ่มเติม..." rows="5" style="width: 100%; padding: 12px; margin-top: 15px; border: 1px solid #ddd; border-radius: 8px;"></textarea>
+                        
+                        <button type="submit" id="submit-btn" class="submit-btn" style="width: 100%; font-size: 1.2rem; background: #0f172a; color: white; padding: 18px; border: none; border-radius: 10px; margin-top: 25px; cursor: pointer; font-weight: 700; transition: 0.3s;">
+                            <span data-key="btn-send">ส่งไฟล์ให้เจ้าหน้าที่ตรวจสอบ</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="padding: 30px 0; text-align: center; background: #0f172a; color: white;">
+        <p>&copy; 2026 PNP GROUP Accounting Solution. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // ข้อมูลการเปลี่ยนภาษา
+        const langData = {
+            'th': {
+                'nav-1': 'หน้าแรก', 'nav-3': 'ธุรกิจในเครือ',
+                'acc-h1': 'ที่ปรึกษาการบัญชี', 'acc-sub': 'บริการตรวจสอบเอกสาร บัญชี และภาษี ผ่านระบบออนไลน์',
+                'step1-h': 'อัปโหลดไฟล์', 'step1-p': 'ส่งรูปภาพหรือไฟล์เอกสารบัญชีผ่านระบบออนไลน์',
+                'step2-h': 'ตรวจสอบข้อมูล', 'step2-p': 'เจ้าหน้าที่ผู้เชี่ยวชาญทำการตรวจสอบความถูกต้อง',
+                'step3-h': 'สรุปค่าบริการ', 'step3-p': 'แจ้งค่าใช้จ่ายพร้อมไฟล์สรุปผลการตรวจสอบ',
+                'step4-h': 'ส่งงานคืน', 'step4-p': 'รับเอกสารคืนทางอีเมลภายในระยะเวลาที่กำหนด',
+                'form-h': 'แบบฟอร์มส่งไฟล์งาน', 'upload-text': 'คลิกเพื่อแนบไฟล์รูปเอกสารบัญชี',
+                'btn-send': 'ส่งไฟล์ให้เจ้าหน้าที่ตรวจสอบ',
+                'ph-name': 'ชื่อบริษัท / ชื่อผู้ติดต่อ', 'ph-email': 'อีเมลสำหรับรับงานคืน', 'ph-msg': 'ระบุสิ่งที่ต้องการให้ตรวจสอบเพิ่มเติม...'
+            },
+            'en': {
+                'nav-1': 'Home', 'nav-3': 'Businesses',
+                'acc-h1': 'Accounting Consultant', 'acc-sub': 'Online document auditing, accounting, and tax services.',
+                'step1-h': 'Upload Files', 'step1-p': 'Submit your accounting documents via our online system.',
+                'step2-h': 'Auditing', 'step2-p': 'Our specialists will verify all documents for accuracy.',
+                'step3-h': 'Service Fee', 'step3-p': 'Receive service fee details and audit summary.',
+                'step4-h': 'Completion', 'step4-p': 'Get your audited files back via email within the timeline.',
+                'form-h': 'Submission Form', 'upload-text': 'Click to attach accounting documents',
+                'btn-send': 'Submit for Verification',
+                'ph-name': 'Company Name / Contact Name', 'ph-email': 'Email for receiving work', 'ph-msg': 'Additional instructions or details...'
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(langData[lang][key]) el.textContent = langData[lang][key];
+            });
+            document.querySelectorAll('[data-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-placeholder');
+                if(langData[lang][key]) el.placeholder = langData[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // EmailJS Init
+        (function() {
+            emailjs.init("gBZ1WmvyClyziHEzn"); 
+        })();
+
+        const fileInput = document.getElementById('file-upload');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const submitBtn = document.getElementById('submit-btn');
+
+        fileInput.addEventListener('change', function() {
+            if (this.files[0]) {
+                fileNameDisplay.innerText = "Selected File: " + this.files[0].name;
+            }
+        });
+
+        document.getElementById('accounting-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Uploading...';
+
+            try {
+                const file = fileInput.files[0];
+                const formDataImg = new FormData();
+                formDataImg.append("image", file);
+                
+                const imgbbResponse = await fetch("https://api.imgbb.com/1/upload?key=67793d256801932f9136f46995000551", {
+                    method: "POST",
+                    body: formDataImg
+                });
+                
+                const imgbbData = await imgbbResponse.json();
+                
+                if (imgbbData.success) {
+                    document.getElementById('image_link').value = imgbbData.data.url;
+                    submitBtn.innerText = 'Sending Email...';
+
+                    emailjs.sendForm('service_gjk0rqd', 'template_11iyojp', this)
+                        .then(function() {
+                            alert('✅ Success! Our team will review your documents soon.');
+                            window.location.href = "index.html"; 
+                        }, function(error) {
+                            alert('❌ EmailJS Error: ' + JSON.stringify(error));
+                            submitBtn.disabled = false;
+                        });
+                } else {
+                    throw new Error("Upload Failed");
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Try Again';
+            }
+        });
+    </script>
+</body>
+</html>

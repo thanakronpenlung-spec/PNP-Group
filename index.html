@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNP Group | ให้ทุกความสำเร็จ เป็นเรื่องง่ายและลงตัว</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lang-control { display: flex; align-items: center; gap: 8px; margin-left: 15px; font-size: 0.85rem; }
+        .lang-btn { cursor: pointer; color: #475569; font-weight: 700; transition: 0.3s; border: none; background: none; padding: 0; }
+        .lang-btn.active { color: #b4941d; text-decoration: underline; }
+        
+        /* ปรับแต่ง Hero */
+        .hero-content p { max-width: 800px; margin: 0 auto 30px; line-height: 1.6; font-size: 1.2rem; }
+
+        /* --- โซนจัดระเบียบ 5 กล่อง (3 บน / 2 ล่างกลาง) --- */
+        .grid-5-layout { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; /* จัดให้อยู่ตรงกลางเสมอ */
+            gap: 25px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .biz-card { 
+            /* แถวแรกมี 3 กล่อง (คำนวณ 33.33% หักลบ gap) */
+            flex: 0 1 calc(33.333% - 20px); 
+            min-width: 300px; 
+            background: #fff; 
+            padding: 40px 30px; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            color: inherit; 
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            border: 1px solid rgba(0,0,0,0.05); 
+            text-align: center;
+            display: flex; 
+            flex-direction: column;
+        }
+
+        .biz-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            border-color: #b4941d; 
+        }
+
+        /* เอฟเฟกต์ไอคอนหมุน 360 องศา */
+        .biz-card:hover .icon-wrap { 
+            background: #b4941d; 
+            color: #fff; 
+            transform: rotateY(360deg); 
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .biz-card { flex: 0 1 calc(50% - 20px); }
+        }
+        @media (max-width: 650px) {
+            .biz-card { flex: 0 1 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo"><i class="fa-solid fa-hotel"></i> PNP GROUP</div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav-1">หน้าแรก</a></li>
+                <li><a href="#footer-contact" data-key="nav-2">เกี่ยวกับเรา</a></li>
+                <li><a href="#services" data-key="nav-3">ธุรกิจในเครือ</a></li>
+                <li><a href="#footer-contact" class="btn-cta" data-key="nav-4">ติดต่อเรา</a></li>
+                <li class="lang-control">
+                    <button class="lang-btn active" onclick="changeLang('th', this)">TH</button>
+                    <span style="opacity: 0.3;">|</span>
+                    <button class="lang-btn" onclick="changeLang('en', this)">EN</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-key="hero-h1">PNP GROUP</h1>
+                <p data-key="hero-obj">เรามุ่งมั่นที่จะเป็นกลไกสำคัญในการผลักดันให้ธุรกิจและชีวิตความเป็นอยู่ของลูกค้าก้าวไปข้างหน้าได้อย่างราบรื่นที่สุด ผ่านการใช้นวัตกรรมดิจิทัลที่ทันสมัยผสมผสานกับความเชี่ยวชาญเฉพาะด้าน</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn-gold" data-key="hero-btn">สำรวจบริการของเรา</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="services-area" style="background: #f1f5f9; padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title" data-key="s-title">ธุรกิจในเครือของเรา</h2>
+            
+            <div class="grid-5-layout">
+                <a href="marketing.html" class="biz-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 data-key="s1-h">ที่ปรึกษาการตลาด</h3>
+                    <p data-key="s1-p">สร้างความต่างด้วย Digital Branding และวางกลยุทธ์ Content Strategy บนแอปพลิเคชันยุคใหม่</p>
+                    <span class="read-more"><span data-key="more-1">สำรวจแนวทาง</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="accounting.html" class="biz-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-calculator"></i></div>
+                    <h3 data-key="s2-h">ที่ปรึกษาการบัญชี</h3>
+                    <p data-key="s2-p">ระบบตรวจสอบบัญชีออนไลน์ที่แม่นยำ พร้อมให้คำปรึกษาด้านภาษีบุคคลและนิติบุคคลอย่างมืออาชีพ</p>
+                    <span class="read-more"><span data-key="more-2">เริ่มส่งไฟล์งาน</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="apartment.html" class="biz-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-building-user"></i></div>
+                    <h3 data-key="s3-h">เช่าอพาร์ทเมนต์</h3>
+                    <p data-key="s3-p">ยกระดับที่พักอาศัยด้วยมาตรฐานโรงแรม พร้อมระบบจองออนไลน์และสิ่งอำนวยความสะดวกครบครัน</p>
+                    <span class="read-more"><span data-key="more-3">ดูห้องพักว่าง</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="entertainment.html" class="biz-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-glass-cheers"></i></div>
+                    <h3 data-key="s4-h">บันเทิง & เครื่องดื่ม</h3>
+                    <p data-key="s4-p">สัมผัสประสบการณ์ Nightlife และพักผ่อนในบรรยากาศรีสอร์ท พร้อมระบบจองโต๊ะและแพ็กเกจพิเศษ</p>
+                    <span class="read-more"><span data-key="more-4">ดูความบันเทิง</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="hotel.html" class="biz-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-bell-concierge"></i></div>
+                    <h3 data-key="s5-h">ด้านโรงแรม</h3>
+                    <p data-key="s5-p">บริการห้องพักระดับ Luxury และวิลล่าส่วนตัว พร้อมระบบตรวจสอบห้องว่างและจองออนไลน์ทันที</p>
+                    <span class="read-more"><span data-key="more-5">จองที่พัก</span> <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer-contact" class="main-footer">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; margin-bottom: 50px;">
+            <div class="footer-col" style="grid-column: span 2;">
+                <h4 style="font-size: 1.5rem; color: #b4941d; margin-bottom: 20px; font-weight: 800;" data-key="f-title-why">ทำไมต้องเป็นเรา</h4>
+                <p style="opacity: 0.8; line-height: 1.8; font-size: 1.1rem;" data-key="f-desc-why">
+                    เพราะเราดูแลคุณเหมือน "เพื่อนคู่คิด" ที่ไม่ได้ให้แค่บริการ แต่เราให้ทางออกที่ลงตัวเพื่อช่วยลดความยุ่งยากและคืนเวลาให้คุณได้ไปโฟกัสกับสิ่งที่สำคัญที่สุดในชีวิต
+                </p>
+                <div class="social-links" style="margin-top: 25px; display: flex; gap: 20px; font-size: 1.2rem;">
+                    <a href="#" style="color: white; opacity: 0.6;"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" style="color: white; opacity: 0.6;"><i class="fa-brands fa-line"></i></a>
+                    <a href="#" style="color: white; opacity: 0.6;"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 style="font-size: 1.2rem; margin-bottom: 25px; position: relative; padding-bottom: 10px;" data-key="f-contact">
+                    ติดต่อเรา
+                    <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #b4941d;"></span>
+                </h4>
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px; opacity: 0.8;">
+                    <i class="fa-solid fa-phone" style="color: #b4941d;"></i> 02-xxx-xxxx
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px; opacity: 0.8;">
+                    <i class="fa-solid fa-envelope" style="color: #b4941d;"></i> contact@pnpgroup.com
+                </div>
+                <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <h5 style="color: #b4941d; margin-bottom: 10px; font-size: 0.9rem;" data-key="staff-only">สำหรับเจ้าหน้าที่เท่านั้น</h5>
+                    <a href="finance.html" id="staff-link" style="display: inline-block; font-size: 0.8rem; color: #fff; background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 4px; text-decoration: none;">
+                        <i class="fa-solid fa-lock"></i> <span data-key="staff-btn">ระบบตรวจสอบภายใน</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; margin-top: 50px;">
+            <p style="font-size: 0.85rem; opacity: 0.5;">&copy; 2026 PNP GROUP. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ข้อมูลภาษาและฟังก์ชันสคริปต์เดิมของนาย
+        const langData = {
+            'th': {
+                'nav-1': 'หน้าแรก', 'nav-2': 'เกี่ยวกับเรา', 'nav-3': 'ธุรกิจในเครือ', 'nav-4': 'ติดต่อเรา',
+                'hero-h1': 'PNP GROUP', 'hero-obj': 'เรามุ่งมั่นที่จะเป็นกลไกสำคัญในการผลักดันให้ธุรกิจและชีวิตความเป็นอยู่ของลูกค้าก้าวไปข้างหน้าได้อย่างราบรื่นที่สุด ผ่านการใช้นวัตกรรมดิจิทัลที่ทันสมัยผสมผสานกับความเชี่ยวชาญเฉพาะด้าน',
+                'hero-btn': 'สำรวจบริการของเรา',
+                's-title': 'ธุรกิจในเครือของเรา', 's1-h': 'ที่ปรึกษาการตลาด', 's2-h': 'ที่ปรึกษาการบัญชี', 's3-h': 'เช่าอพาร์ทเมนต์', 's4-h': 'บันเทิง & เครื่องดื่ม', 's5-h': 'ด้านโรงแรม',
+                'more-1': 'สำรวจแนวทาง', 'more-2': 'เริ่มส่งไฟล์งาน', 'more-3': 'ดูห้องพักว่าง', 'more-4': 'ดูความบันเทิง', 'more-5': 'จองที่พัก',
+                'f-title-why': 'ทำไมต้องเป็นเรา', 'f-desc-why': 'เพราะเราดูแลคุณเหมือน "เพื่อนคู่คิด" ที่ไม่ได้ให้แค่บริการ แต่เราให้ทางออกที่ลงตัวเพื่อช่วยลดความยุ่งยากและคืนเวลาให้คุณได้ไปโฟกัสกับสิ่งที่สำคัญที่สุดในชีวิต',
+                'f-contact': 'ติดต่อเรา', 'staff-only': 'สำหรับเจ้าหน้าที่เท่านั้น', 'staff-btn': 'ระบบตรวจสอบภายใน'
+            },
+            'en': {
+                'nav-1': 'Home', 'nav-2': 'About Us', 'nav-3': 'Businesses', 'nav-4': 'Contact',
+                'hero-h1': 'PNP GROUP', 'hero-obj': 'We aim to be the key driver in pushing our clients business and lifestyle forward smoothly through digital innovation and specialized expertise.',
+                'hero-btn': 'Our Services',
+                's-title': 'Our Affiliates', 's1-h': 'Marketing Consultant', 's2-h': 'Accounting Consultant', 's3-h': 'Apartment Rental', 's4-h': 'Entertainment & Bar', 's5-h': 'Hotel Business',
+                'more-1': 'Explore Now', 'more-2': 'Submit Files', 'more-3': 'View Rooms', 'more-4': 'View More', 'more-5': 'Book Now',
+                'f-title-why': 'Why Choose Us', 'f-desc-why': 'Because we treat you as a "Partner" providing not just services, but perfect solutions to simplify your life and let you focus on what matters most.',
+                'f-contact': 'Contact Us', 'staff-only': 'Staff Only', 'staff-btn': 'Internal Audit System'
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(langData[lang][key]) el.textContent = langData[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        document.getElementById('staff-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            const allowedEmails = ["thanakronpenlung@gmail.com", "pataweerasak@gmail.com"];
+            const email = prompt("ระบบความปลอดภัย: กรุณาระบุอีเมลเจ้าหน้าที่ :");
+            if (email && allowedEmails.includes(email.toLowerCase().trim())) {
+                alert("ยืนยันตัวตนสำเร็จ..."); window.location.href = this.href; 
+            } else if (email) alert("การเข้าถึงถูกปฏิเสธ!");
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.background = window.scrollY > 50 ? '#fff' : 'rgba(255, 255, 255, 0.98)';
+        });
+    </script>
+</body>
+</html>

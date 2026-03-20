@@ -1,0 +1,198 @@
+/* PNP GROUP CUSTOM STYLESHEET 
+    Updated: March 2026 
+    Features: Multi-language support, Smooth animations, 5-Card Balanced Layout (3-2)
+*/
+
+/* --- 1. Global Settings --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+html { scroll-behavior: smooth; }
+body { 
+    font-family: 'Sarabun', sans-serif; 
+    background: #fdfdfd; 
+    color: #0f172a; 
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+/* --- 2. Navigation Bar --- */
+.navbar { 
+    background: rgba(255, 255, 255, 0.98); 
+    padding: 15px 0; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+    backdrop-filter: blur(10px); 
+    transition: 0.3s ease;
+}
+.nav-flex { display: flex; justify-content: space-between; align-items: center; }
+.logo { 
+    font-size: 24px; 
+    font-weight: 800; 
+    color: #0f172a; 
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+.logo i { color: #b4941d; margin-right: 10px; }
+.nav-links { list-style: none; display: flex; align-items: center; }
+.nav-links li { margin-left: 20px; }
+.nav-links a { 
+    text-decoration: none; 
+    color: #475569; 
+    font-weight: bold; 
+    transition: 0.3s; 
+    font-size: 0.95rem;
+}
+.nav-links a:hover { color: #b4941d; }
+
+.btn-cta { 
+    background: #0f172a; 
+    color: #fff !important; 
+    padding: 8px 20px; 
+    border-radius: 6px; 
+    transition: 0.3s;
+}
+.btn-cta:hover { background: #b4941d; }
+
+/* --- 3. Hero Section --- */
+.hero-section { 
+    width: 100%; 
+    min-height: 90vh; 
+    background: 
+        linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), 
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070') no-repeat center center / cover;
+    background-attachment: fixed; 
+    display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+}
+.hero-content { z-index: 2; max-width: 900px; padding: 40px 20px; }
+.hero-content h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    color: #fff;
+}
+.hero-content p { 
+    font-size: 1.25rem; 
+    margin-bottom: 40px; 
+    opacity: 0.9; 
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.btn-gold {
+    display: inline-block; padding: 16px 40px;
+    background: #b4941d;
+    color: #fff !important; text-decoration: none; font-weight: 700; border-radius: 4px;
+    transition: 0.4s;
+}
+.btn-gold:hover { background: #d4af37; transform: translateY(-3px); }
+
+/* --- 4. Services Area (จัดระเบียบ 3-2) --- */
+.services-area { padding: 100px 0; background: #f1f5f9; }
+.section-title { 
+    text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 60px; color: #0f172a; 
+}
+
+/* ใช้ Flexbox เพื่อจัดแถวล่างให้มี 2 กล่องแล้วอยู่ตรงกลาง */
+.grid-5-layout { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 25px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.biz-card { 
+    background: #fff; padding: 40px 30px; border-radius: 12px; text-decoration: none; color: inherit; 
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(0,0,0,0.05); text-align: center;
+    display: flex; flex-direction: column;
+    /* แถวแรก 3 กล่อง */
+    flex: 0 1 calc(33.333% - 20px); 
+    min-width: 300px;
+}
+
+.biz-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+    border-color: #b4941d; 
+}
+
+.icon-wrap { 
+    width: 70px; height: 70px; 
+    background: #fdfaf0; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; 
+    margin: 0 auto 25px;
+    color: #b4941d; font-size: 28px;
+    transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.biz-card:hover .icon-wrap { 
+    background: #b4941d; 
+    color: #fff; 
+    transform: rotateY(360deg); 
+}
+
+.biz-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: #0f172a; }
+.biz-card p { color: #64748b; font-size: 0.95rem; margin-bottom: 20px; }
+.read-more { color: #b4941d; font-weight: 700; font-size: 0.9rem; margin-top: auto; }
+
+/* --- 5. Footer --- */
+.main-footer {
+    background: #0f172a;
+    color: #fff;
+    padding: 80px 0 30px;
+}
+.footer-col h4 {
+    color: #b4941d;
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+}
+.footer-col p {
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+}
+
+.social-links { margin-top: 25px; display: flex; gap: 20px; }
+.social-links a {
+    width: 40px; height: 40px; background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: 0.3s; color: #fff; text-decoration: none;
+}
+.social-links a:hover { background: #b4941d; }
+
+/* --- 6. Language Switcher --- */
+.lang-control { 
+    display: flex; align-items: center; gap: 8px; 
+    margin-left: 15px; padding-left: 15px;
+    border-left: 1px solid #e2e8f0;
+}
+.lang-btn { 
+    cursor: pointer; color: #94a3b8; font-weight: 700; 
+    transition: 0.3s; border: none; background: none; 
+    font-family: 'Sarabun', sans-serif;
+}
+.lang-btn.active { color: #b4941d; text-decoration: underline; }
+
+/* --- 7. Responsive --- */
+@media (max-width: 992px) {
+    .biz-card { flex: 0 1 calc(50% - 20px); } /* แท็บเล็ต 2 กล่อง/แถว */
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; } 
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content p { font-size: 1rem; }
+    .biz-card { flex: 0 1 100%; } /* มือถือ 1 กล่อง/แถว */
+}
